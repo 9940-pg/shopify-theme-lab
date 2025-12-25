@@ -1,0 +1,178 @@
+<section
+  class="home-hero"
+  style="background-image: url({{ section.settings.hero_image | image_url }});"
+>
+  <div class="home-hero__overlay"></div>
+
+  <div class="home-hero__container">
+    {% if section.settings.heading != blank %}
+      <h1
+        class="home-hero__heading"
+        style="font-size: {{ section.settings.heading_size }}px;"
+      >
+        {{ section.settings.heading }}
+      </h1>
+    {% endif %}
+
+ {% if section.settings.subheading != blank %}
+  <p
+    class="home-hero__subheading"
+    style="
+      max-width: {{ section.settings.text_width }}px;
+      font-family: {{ section.settings.font_family }};
+    "
+  >
+    {{ section.settings.subheading }}
+  </p>
+{% endif %}
+
+
+    {% if section.settings.button_label != blank %}
+      <a
+        href="{{ section.settings.button_link }}"
+        class="home-hero__button"
+        style="
+          padding: {{ section.settings.btn_padding_y }}px {{ section.settings.btn_padding_x }}px;
+          border-radius: {{ section.settings.btn_radius }}px;
+          font-size: {{ section.settings.btn_font_size }}px;
+          min-width: {{ section.settings.btn_width }}px;
+        "
+      >
+        {{ section.settings.button_label }}
+      </a>
+    {% endif %}
+  </div>
+
+ {% schema %}
+{
+  "name": "Home Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Zedling <br> Takes Your Passion to <br> the Next Level"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading font size",
+      "min": 28,
+      "max": 72,
+      "step": 2,
+      "default": 28
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading text",
+      "default": "With customized products also get our specialists assist until expectations are met on ground."
+    },
+    {
+      "type": "range",
+      "id": "text_width",
+      "label": "Text width",
+      "min": 300,
+      "max": 700,
+      "step": 20,
+      "default": 360
+    },
+    {
+      "type": "select",
+      "id": "font_family",
+      "label": "Subheading Font Family",
+      "default": "Arial, sans-serif",
+      "options": [
+        {
+          "value": "Arial, sans-serif",
+          "label": "Arial"
+        },
+        {
+          "value": "'Times New Roman', serif",
+          "label": "Times New Roman"
+        },
+        {
+          "value": "'Roboto', sans-serif",
+          "label": "Roboto"
+        },
+        {
+          "value": "'Open Sans', sans-serif",
+          "label": "Open Sans"
+        },
+        {
+          "value": "'Lato', sans-serif",
+          "label": "Lato"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "range",
+      "id": "btn_font_size",
+      "label": "Button font size",
+      "min": 12,
+      "max": 22,
+      "step": 1,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_x",
+      "label": "Button padding left/right",
+      "min": 10,
+      "max": 60,
+      "step": 2,
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "btn_padding_y",
+      "label": "Button padding top/bottom",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "btn_width",
+      "label": "Button min width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 160
+    },
+    {
+      "type": "range",
+      "id": "btn_radius",
+      "label": "Button border radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Hero"
+    }
+  ]
+}
+{% endschema %}
+
+</section>
